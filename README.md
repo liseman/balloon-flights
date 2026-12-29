@@ -18,6 +18,18 @@ Matching A/Z numbers are inferred pairs based on timing and trajectory. Each poi
 
 Upcoming trackers have standalone public links, not archive entries. The pages wait for qualifying telemetry and refresh automatically. Unlisted does not mean private.
 
+### Cost and ease of use
+
+**For a single LoRaWAN flight**, the ready-made LightTracker avoids a PCB order. **For a batch with local recovery controls and two radio paths**, the custom A board costs less per assembled unit in our ten-board quote, but takes more setup. **For a low-cost WSPR-only build**, Jetpack avoids the LoRaWAN backend.
+
+| Tracker | Hardware reference (USD) | Getting to first transmission | Field use |
+|---|---:|---|---|
+| Custom A-series Y19 | **$46.23 each** in a 10-board run | Most work from scratch: order assembled PCBs, check placement, attach power and antennas, provision unique LoRaWAN credentials and flash over USB with separate power. | Once provisioned, power on with sky view. Change settings, download logs or trigger recovery indicators from a phone over local Wi-Fi. WSPR is optional and requires its own antenna and authorized ID. |
+| [LightTracker 1.1, 868/915/923 MHz](https://shop.qrp-labs.com/aprs) · Z-series | **$90** retail listing | Simplest LoRaWAN hardware purchase here. Attach antenna, load the correct SAMD21 image over USB and register the device on a matching network. | Automatic operation with our preconfigured sketch. Changing compiled settings requires rebuilding and reflashing; no A-series Wi-Fi control panel. |
+| [Traquito Jetpack](https://traquito.github.io/tracker/) · WSPR reference | **$14** shipped per tracker, project estimate | Solder the add-on to a Pico, drag and drop a UF2 via USB, then configure callsign and channel in a browser. | No LoRaWAN account, but plan for HF antenna deployment, suitable power, radio authorization and reception by WSPR stations. Needs a different data adapter for this map. |
+
+**Price basis (December 2026 comparison):** Our November Y19 quote was $458.94 assembled + $3.31 estimated depaneling = $462.25 for ten, before shipping, tax and review charges. Not a one-off price. The other figures are a vendor listing and a project estimate, not delivered quotes for equivalent payloads. Budget separately for any missing antennas, batteries or solar power, programming tools, assembly time, launch gear and network/gateway costs. LoRaWAN infrastructure can be shared across multiple devices. This project does not include provisioned firmware.
+
 ### Why this tracker?
 
 | | Custom A-series · Y19 | Z-series LightTracker used alongside | WSPR-only beacon |
