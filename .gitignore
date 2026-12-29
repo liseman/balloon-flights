@@ -1,0 +1,7 @@
+__pycache__/
+*.bin
+*.hex
+.env*
+*.kicad_prl
+*.lck
+*.bak

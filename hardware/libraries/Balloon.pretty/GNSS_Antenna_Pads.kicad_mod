@@ -1,0 +1,173 @@
+(footprint "GNSS_Antenna_Pads"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Passive GNSS coax solder pads: pad1 center RF, pad2 shield GND.")
+	(property "Reference" ""
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(uuid "6d1449b5-ddcc-4fff-ad3c-52a62a76b8fa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "GNSS_Antenna_Pads"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bae26c06-84a9-476e-ba2b-814dd0e07f87")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a37d611c-9589-4372-b046-e619d1cd25cb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b60b7115-343d-488b-a746-92ecaea7ee96")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(fp_line
+		(start -2.77 -1.7)
+		(end 2.77 -1.7)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d1f30a3a-9150-4af9-99f3-e32a08698163")
+	)
+	(fp_line
+		(start -2.77 1.7)
+		(end 2.77 1.7)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c1cc3608-034a-4cfd-8e31-b3b773bfd104")
+	)
+	(fp_line
+		(start -3.92 -2.25)
+		(end 3.92 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "1fe776cb-3fe8-436a-b58f-8dcb5c015c22")
+	)
+	(fp_line
+		(start -3.92 2.25)
+		(end -3.92 -2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "6d0f63f6-a1f9-4333-b1ba-b116ecab9266")
+	)
+	(fp_line
+		(start 3.92 -2.25)
+		(end 3.92 2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "a84a834f-fda9-4f68-9ceb-64d4a1dd55fc")
+	)
+	(fp_line
+		(start 3.92 2.25)
+		(end -3.92 2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "9c709064-7240-48e8-b57f-c1bf2b1dd347")
+	)
+	(fp_line
+		(start -2.77 -1.5)
+		(end 2.77 -1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f3250576-a473-453c-8e54-320136afc26e")
+	)
+	(fp_line
+		(start -2.77 1.5)
+		(end -2.77 -1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b7c3739d-337f-4dd1-8377-30bc01a018db")
+	)
+	(fp_line
+		(start 2.77 -1.5)
+		(end 2.77 1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "664d8639-aee8-4ec2-8dc8-79b404d193ae")
+	)
+	(fp_line
+		(start 2.77 1.5)
+		(end -2.77 1.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6423575c-4107-4bed-9f46-af4c60485e1b")
+	)
+	(pad "1" thru_hole rect
+		(at -1.27 0)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "27f973f4-f17a-4884-b22a-4c8ab98548cd")
+	)
+	(pad "2" thru_hole circle
+		(at 1.27 0)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "34a8afb7-7baf-4d78-97b0-5979cd7bd092")
+	)
+	(embedded_fonts no)
+)

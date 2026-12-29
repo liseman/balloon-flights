@@ -1,0 +1,184 @@
+(footprint "FMB09A03"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "FUET FMB09A03-3V: 9mm diameter, lead pitch5mm. Pad1 positive (physical + marking).")
+	(property "Reference" ""
+		(at 0 -6 0)
+		(layer "F.SilkS")
+		(uuid "e2c4496e-a6e8-488e-a278-0d90a8604eb2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "FMB09A03"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "20e88eab-5342-4cbe-b97c-621be8dbf886")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d62e36a6-b509-4672-9ea2-615da47d95f9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6de1ccaf-253c-4f02-bb14-7105abcde4e4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.5 -4.7)
+		(end 4.5 -4.7)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a1215058-c7e3-4f04-9d9e-a1f90046c3ec")
+	)
+	(fp_line
+		(start -4.5 4.7)
+		(end 4.5 4.7)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8af4e3b2-5321-4576-b263-2d0119faed99")
+	)
+	(fp_line
+		(start -5.65 -5.25)
+		(end 5.65 -5.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "037bedee-ecdf-417f-b046-a927ac7ee750")
+	)
+	(fp_line
+		(start -5.65 5.25)
+		(end -5.65 -5.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "2bfef235-b217-44f5-a09c-63b8f7f1e29b")
+	)
+	(fp_line
+		(start 5.65 -5.25)
+		(end 5.65 5.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "08bd6664-f069-4b41-b6d5-94e13f09ca13")
+	)
+	(fp_line
+		(start 5.65 5.25)
+		(end -5.65 5.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "80c9d3f8-ac97-4619-a9d9-fd84bd229e33")
+	)
+	(fp_line
+		(start -4.5 -4.5)
+		(end 4.5 -4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "82add101-79a5-4b95-b9e2-f527b18455a3")
+	)
+	(fp_line
+		(start -4.5 4.5)
+		(end -4.5 -4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fe19bfc2-ac0f-4876-a518-1e0ae717f096")
+	)
+	(fp_line
+		(start 4.5 -4.5)
+		(end 4.5 4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e1ec7d49-2fbb-42ab-af9f-8c0954681578")
+	)
+	(fp_line
+		(start 4.5 4.5)
+		(end -4.5 4.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "38f28576-2b4e-42de-95b2-45f5ed8d6994")
+	)
+	(fp_text user "+"
+		(at -2.5 -2 0)
+		(layer "F.SilkS")
+		(uuid "7c3c48d7-4bc2-4c5b-82da-a24684a10195")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -2.5 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "9785d1e8-19b5-4687-8b53-f032ab4bb611")
+	)
+	(pad "2" thru_hole circle
+		(at 2.5 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "09098089-eeb7-40f0-ac09-e1e967a8190c")
+	)
+	(embedded_fonts no)
+)

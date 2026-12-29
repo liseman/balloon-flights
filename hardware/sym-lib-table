@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Balloon") (type "KiCad") (uri "${KIPRJMOD}/libraries/Balloon.kicad_sym") (options "") (descr "Project-local manufacturer-checked symbols")) (lib (name "Expansion") (type "KiCad") (uri "${KIPRJMOD}/Expansion.kicad_sym") (options "") (descr "Expansion header symbols")))

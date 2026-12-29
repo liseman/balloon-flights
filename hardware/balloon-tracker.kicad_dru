@@ -1,0 +1,6 @@
+(version 1)
+# Intentional stackup-derived 0.15mm differential-pair gap, not a global relaxation.
+# Local study only; production impedance/process confirmation remains open.
+(rule "USB nominal four-layer pair clearance"
+ (condition "(A.NetName == '/USB_DP_CONN' && B.NetName == '/USB_DM_CONN') || (A.NetName == '/USB_DM_CONN' && B.NetName == '/USB_DP_CONN')")
+ (constraint clearance (min 0.15mm)))
