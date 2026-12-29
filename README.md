@@ -16,7 +16,7 @@ Watch a balloon move across the map, scrub through its ascent and descent, or ju
 
 Matching A/Z numbers are inferred pairs based on timing and trajectory. Each point preserves the receiving payload's tracker label. Interpolation is for visualization only, especially across reception gaps. These are LoRaWAN fixes, not WSPR grid estimates.
 
-**Next flights:** [A5](https://liseman.github.io/balloon-flights/#A5) · [A6](https://liseman.github.io/balloon-flights/#A6) · [A7](https://liseman.github.io/balloon-flights/#A7) · [A8](https://liseman.github.io/balloon-flights/#A8) · [A9](https://liseman.github.io/balloon-flights/#A9)
+Upcoming trackers have standalone public links, not archive entries. The pages wait for qualifying telemetry and refresh automatically. Unlisted does not mean private.
 
 ### Why this tracker?
 

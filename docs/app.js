@@ -1,13 +1,19 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const id=/^A[0-9]$/.test(location.hash.slice(1))?location.hash.slice(1):'A0';
+const route=location.hash.slice(1);
+const id=/^A[0-9]$/.test(route)?route:'A0';
 const index=Number(id[1]), archive=index<5;
 window.onhashchange=()=>location.reload();
-for(let n=0;n<10;n++){
- const a=document.createElement('a');a.href='#A'+n;
- a.innerHTML='A'+n+'<small>'+(n<5?' + Z'+n:'Solo')+'</small>';
- if(n===index)a.className='active';
- $('fleet').append(a);
+if(archive){
+ for(let n=0;n<5;n++){
+  const a=document.createElement('a');a.href='#A'+n;
+  a.textContent='A'+n+' / Z'+n;
+  if(n===index)a.className='active';
+  $('fleet').append(a);
+ }
+}else{
+ const a=document.createElement('a');a.href='#A0';a.textContent='← Flight archive';
+ a.style.flex='none';a.style.padding='8px 14px';$('fleet').append(a);
 }
 $('title').textContent='Flight '+id+(archive?' / Z'+index:'');
 document.title=$('title').textContent+' · Flight Atlas';
@@ -52,11 +58,21 @@ $('chart').onclick=e=>seek(e.offsetX/$('chart').clientWidth);
 $('end').onclick=()=>{if(points.length){stop();follow=true;draw(last);map.fitBounds(line.getBounds(),{padding:[38,45],maxZoom:12})}};
 async function load(){
  try{
- const res=await fetch('data/'+id+'.json',{cache:'no-store'});
+ const url='data/'+id+'.json';
+ // New commits can be available before Pages finishes deploying.
+ let res;
+ if(!archive && location.hostname==='liseman.github.io'){
+   try{
+     res=await fetch('https://raw.githubusercontent.com/liseman/balloon-flights/main/docs/'+url+'?minute='+Math.floor(Date.now()/60000),{signal:AbortSignal.timeout(8000)});
+   }catch{}
+ }
+ if(!res?.ok)res=await fetch(url,{cache:'no-store'});
  if(!res.ok)throw Error();
- const data=await res.json();
+ const rows=await res.json();
+ const data=archive?rows:rows.filter(p=>p[4]===id);
+ if(data.length<points.length)return;
  if(!data.length){
- $('state').textContent='AWAITING ASCENT';$('hint').textContent='No published position. Waiting for a climb above 1,000 ft ASL. This page checks for new reports automatically.';return;
+ $('state').textContent='AWAITING ASCENT';$('hint').textContent='Waiting for '+id+' to climb above 1,000 ft ASL. Reports are collected about every five minutes. This page refreshes automatically.';return;
  }
  const changed=points.length!==data.length;
  points=data;first=points[0][0];last=points.at(-1)[0];
