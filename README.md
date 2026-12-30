@@ -55,3 +55,7 @@ A-series defaults: GPS, local logging, Wi-Fi and LoRa on; WSPR, LEDs and buzzer 
 Only the five fields above. The A0–A4 archive uses Dec 14 20:00 through Dec 15 01:40 UTC. Future A5–A9 tracks require a fix at or above **304.8 m ASL** and a further climb over 100 m within 20 min. Each ID has a six-hour window. A drop over 100 m from peak triggers descent filtering: stop at 1,505 m ASL or below (assumed terrain ceiling 1,200 m + 305 m), and hold the descending tail until at least 305 m lower altitude is observed. This can hide more than the last 1,000 ft. Not a terrain model: raise the ceiling for higher terrain. GPS errors, dropouts and path extrapolation can reveal approximate locations. The source telemetry system has its own privacy policy; this filter affects this repository only. Published Git history is persistent.
 
 The dashboard and collector are reusable without our hardware. No provisioned images, account secrets or device keys are distributed here.
+
+### Embed a flight
+
+[Preview the 30-second replay](https://liseman.github.io/balloon-flights/embed.html#A3). Paste [shopify.liquid](shopify.liquid) into a Custom Liquid section on a dedicated product template. Use #A0 through #A4 for different archived flights and adjust the iframe title accordingly. The replay pauses offscreen, respects reduced motion and supports manual seeking. The peak is the highest received fix across both trackers; the footer identifies its source.

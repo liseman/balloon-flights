@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make Sunsets · Balloon replay</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#121212;background:#fff;font:15px Assistant,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{height:100dvh;min-height:540px;max-width:1280px;margin:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #ddd;border-radius:16px}
+header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-weight:700;letter-spacing:.08em;font-size:13px}
+.sun{display:inline-block;width:23px;height:13px;background:linear-gradient(#ffc04d,#ff5d32);border-radius:24px 24px 0 0;margin-right:8px}
+a{color:#334fb4;text-underline-offset:3px;letter-spacing:normal}
+#state,small,#now,footer{color:#555;font-size:12px;letter-spacing:0}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+b{display:block;font-size:clamp(16px,2.3vw,25px);letter-spacing:-.03em}
+#peak{color:#334fb4}#map{flex:1;min-height:120px;border-radius:10px;background:#e8ecf1}
+.pin{filter:drop-shadow(0 2px 2px #0004)}
+#chart{display:block;width:100%;height:clamp(46px,10vh,88px);cursor:crosshair}
+button,select{font:inherit;border:0;background:#f1f2f5;min-height:42px;padding:6px 12px;border-radius:8px;cursor:pointer}
+#play{background:#121212;color:white;min-width:88px}
+input{min-width:0;flex:1;accent-color:#334fb4;height:32px}
+footer{line-height:1.35}
+@media(max-width:680px){main{padding:10px;gap:7px}section{grid-template-columns:1fr 1fr;gap:5px}header{font-size:11px}button,select{padding:5px;font-size:13px}#play{min-width:68px}.controls{gap:5px}#state{font-size:10px}.row{font-size:12px}#now{font-size:11px}}
+@media(max-width:420px){header{flex-wrap:wrap;row-gap:4px}#state{order:3;width:100%}}
+</style></head>
+<body><main>
+<header><span><span class="sun"></span>MAKE SUNSETS</span><span id="state">Loading replay…</span><a id="full" target="_blank" rel="noopener">Full map ↗</a></header>
+<section>
+<div><small>Altitude · ASL</small><b id="alt">—</b></div>
+<div><small>Peak · ASL</small><b id="peak">—</b></div>
+<div><small>Latitude, longitude</small><b id="pos">—</b></div>
+<div><small id="day">UTC</small><b id="clock">—</b></div>
+</section>
+<div id="map"></div>
+<div class="row"><strong id="title"></strong><span id="now"></span></div>
+<svg id="chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-label="Altitude over time"></svg>
+<div class="controls"><button id="play" disabled>▶ Play</button><input id="scrub" type="range" min="0" max="10000" value="0" aria-label="Playback time" disabled><select id="rate" aria-label="Replay duration"><option value="15">15 sec</option><option selected value="30">30 sec</option><option value="60">60 sec</option><option value="120">2 min</option></select><button id="end">Peak</button></div>
+<footer id="hint"></footer>
+</main><script src="vendor/leaflet.js"></script><script src="app.js?v=3"></script></body></html>
