@@ -25,6 +25,16 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 const line=L.polyline([],{color:embed?'#334fb4':'#103840',weight:4,opacity:.38,dashArray:'5 6'}).addTo(map);
 const path=L.polyline([],{color:'#e34d24',weight:4}).addTo(map);
 const icon=L.divIcon({className:'pin',iconSize:[32,46],iconAnchor:[16,45],html:'<svg viewBox="0 0 32 46"><path fill="#ea5029" stroke="white" stroke-width="2" d="M16 37Q1 24 1 16a15 15 0 1 1 30 0Q31 24 16 37Z"/><ellipse cx="16" cy="16" rx="6" ry="13" fill="#ffbc71"/><circle cx="16" cy="42" r="4" fill="#103840"/></svg>'});
+// A visual cue for descent, not a measured burst event.
+const popped=L.divIcon({className:'pin popped',iconSize:[40,46],iconAnchor:[20,45],html:`
+<svg viewBox="0 0 40 46" role="img" aria-label="Popped balloon · descent">
+ <g stroke="white" stroke-width="1.7" stroke-linejoin="round">
+  <path fill="#ea5029" d="M3 15Q4 4 15 3L12 11 8 9 9 16ZM25 2Q35 4 37 15L30 12 28 16 26 9 22 10Z"/>
+  <path fill="#ffbc71" d="M20 1l2 12 8-6-5 10 13 2-13 3-5 8-3-9-14-1 12-4-3-10 6 7Z"/>
+  <path fill="#ea5029" d="M4 23l9 4-1-7 8 7 6-8 1 8 9-5Q32 32 22 35l2 3h-8l2-3Q8 32 4 23Z"/>
+  <circle cx="20" cy="42" r="4" fill="#103840"/>
+ </g>
+</svg>`});
 let points=[],first,last,peak,marker,time,playing=false,stamp,follow=true;
 const coord=p=>p.slice(1,3),fmt=h=>Math.round(h).toLocaleString('en-US')+' m';
 function draw(t){
@@ -35,6 +45,8 @@ function draw(t){
  const u=(time-a[0])/(b[0]-a[0]||1);
  const [lat,lon,h]=[1,2,3].map(k=>a[k]+(b[k]-a[k])*u);
  const xy=[lat,lon];
+ const symbol=time>peakTime? popped : icon;
+ if(marker.getIcon()!==symbol)marker.setIcon(symbol);
  marker.setLatLng(xy);path.setLatLngs([...points.slice(0,i).map(coord),xy]);
  if(!map.getBounds().contains(xy))map.panTo(xy);
  $('alt').textContent=fmt(h);$('pos').textContent=xy.map(v=>v.toFixed(4)).join(', ');
